@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
@@ -18,7 +18,8 @@ import { FieldGroup } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/common/form-field";
 import { SubmitButton } from "@/components/common/submit-button";
-import { useErrorMessage, useFieldError } from "@/components/common/use-action-feedback";
+import { useActionFeedback, useFieldError } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { saveResourceAction } from "@/server/actions/resources";
 
 export const RESOURCE_TYPES = [
@@ -48,20 +49,17 @@ function ResourceForm({
 }) {
   const t = useTranslations();
   const fieldError = useFieldError();
-  const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(saveResourceAction, null);
   const fe = state && !state.ok ? state.fieldErrors : undefined;
 
-  useEffect(() => {
-    if (!state) return;
-    if (state.ok) {
-      toast.success(t("resources.saved"));
-      onDone();
-    } else if (!state.fieldErrors) toast.error(errorMessage(state.error));
-  }, [state, onDone, t, errorMessage]);
+  useActionFeedback(state, () => {
+    toast.success(t("resources.saved"));
+    onDone();
+  });
 
   return (
-    <form action={action}>
+    <form ref={formRef} action={action}>
       <input type="hidden" name="projectId" value={projectId} />
       {resource && <input type="hidden" name="id" value={resource.id} />}
       <FieldGroup>

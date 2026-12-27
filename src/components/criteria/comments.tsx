@@ -53,6 +53,8 @@ function CommentEditor({
       className="space-y-2"
       onSubmit={(e) => {
         e.preventDefault();
+        // Ctrl/Cmd+Enter gets here even when the button is disabled.
+        if (pending || !body.trim()) return;
         start(async () => {
           if (await onSubmit(body)) setBody("");
         });

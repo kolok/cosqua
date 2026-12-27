@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useEffectEvent } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type { ActionResult, FieldErrors } from "@/lib/action";
@@ -31,4 +32,19 @@ export function useActionToast() {
     toast.error(errorMessage(result.error));
     return false;
   };
+}
+
+/**
+ * React once to each new `useActionState` result: `onSuccess`, or an error toast when the
+ * error concerns no field. Re-renders (typing, server refresh) never repeat it.
+ */
+export function useActionFeedback(state: ActionResult<unknown> | null, onSuccess?: () => void) {
+  const errorMessage = useErrorMessage();
+  const notify = useEffectEvent((result: ActionResult<unknown>) => {
+    if (result.ok) onSuccess?.();
+    else if (!result.fieldErrors) toast.error(errorMessage(result.error));
+  });
+  useEffect(() => {
+    if (state) notify(state);
+  }, [state]);
 }

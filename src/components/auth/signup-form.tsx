@@ -7,18 +7,20 @@ import { FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/common/form-field";
 import { SubmitButton } from "@/components/common/submit-button";
 import { useErrorMessage, useFieldError } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { signupAction } from "@/server/actions/auth";
 
 export function SignupForm() {
   const t = useTranslations("auth");
   const fieldError = useFieldError();
   const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(signupAction, null);
   const fe = state && !state.ok ? state.fieldErrors : undefined;
   const globalError = state && !state.ok && !fe ? errorMessage(state.error) : null;
 
   return (
-    <form action={action}>
+    <form ref={formRef} action={action}>
       <FieldGroup>
         {globalError && (
           <p role="alert" className="text-destructive text-sm">

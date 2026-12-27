@@ -10,11 +10,13 @@ import { buttonVariants } from "@/components/ui/button";
 import { FormField } from "@/components/common/form-field";
 import { SubmitButton } from "@/components/common/submit-button";
 import { useErrorMessage, useFieldError } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { forgotPasswordAction, resetPasswordAction } from "@/server/actions/auth";
 
 export function ForgotPasswordForm() {
   const t = useTranslations("auth");
   const fieldError = useFieldError();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(forgotPasswordAction, null);
   if (state?.ok) {
     return (
@@ -25,7 +27,7 @@ export function ForgotPasswordForm() {
     );
   }
   return (
-    <form action={action}>
+    <form ref={formRef} action={action}>
       <FieldGroup>
         <FormField
           label={t("email")}
@@ -51,6 +53,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   const t = useTranslations("auth");
   const fieldError = useFieldError();
   const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(resetPasswordAction, null);
   if (state?.ok) {
     return (
@@ -65,7 +68,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   }
   const fe = state && !state.ok ? state.fieldErrors : undefined;
   return (
-    <form action={action}>
+    <form ref={formRef} action={action}>
       <input type="hidden" name="token" value={token} />
       <FieldGroup>
         {state && !state.ok && !fe && (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/common/form-field";
 import { SubmitButton } from "@/components/common/submit-button";
-import { useErrorMessage, useFieldError } from "@/components/common/use-action-feedback";
+import { useActionFeedback, useFieldError } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import type { ActionResult } from "@/lib/action";
 
 export function OrganizationForm({
@@ -26,18 +27,16 @@ export function OrganizationForm({
 }) {
   const t = useTranslations("organization");
   const fieldError = useFieldError();
-  const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, formAction] = useActionState(action, null);
   const fe = state && !state.ok ? state.fieldErrors : undefined;
 
-  useEffect(() => {
-    if (!state) return;
-    if (state.ok && successMessage) toast.success(successMessage);
-    if (!state.ok && !state.fieldErrors) toast.error(errorMessage(state.error));
-  }, [state, successMessage, errorMessage]);
+  useActionFeedback(state, () => {
+    if (successMessage) toast.success(successMessage);
+  });
 
   return (
-    <form action={formAction}>
+    <form ref={formRef} action={formAction}>
       <fieldset disabled={disabled}>
         <FieldGroup>
           <FormField label={t("name")} htmlFor="name" required error={fieldError(fe, "name")}>

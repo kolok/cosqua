@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useMemo, useState } from "react";
+import { useActionState, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { ListChecks, MoreHorizontal, Pencil, Plus, Search, Trash2 } from "lucide-react";
@@ -34,7 +34,8 @@ import { FormField } from "@/components/common/form-field";
 import { SubmitButton } from "@/components/common/submit-button";
 import { ConfirmDialog } from "@/components/common/confirm-button";
 import { Markdown } from "@/components/common/markdown";
-import { useErrorMessage, useFieldError } from "@/components/common/use-action-feedback";
+import { useActionFeedback, useFieldError } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { deleteCriterionAction, saveCriterionAction } from "@/server/actions/libraries";
 
 export type CriterionItem = {
@@ -56,18 +57,15 @@ function CriterionForm({
 }) {
   const t = useTranslations();
   const fieldError = useFieldError();
-  const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(saveCriterionAction, null);
   const fe = state && !state.ok ? state.fieldErrors : undefined;
-  useEffect(() => {
-    if (!state) return;
-    if (state.ok) {
-      toast.success(t("criteria.saved"));
-      onDone();
-    } else if (!state.fieldErrors) toast.error(errorMessage(state.error));
-  }, [state, onDone, t, errorMessage]);
+  useActionFeedback(state, () => {
+    toast.success(t("criteria.saved"));
+    onDone();
+  });
   return (
-    <form action={action}>
+    <form ref={formRef} action={action}>
       <input type="hidden" name="libraryId" value={libraryId} />
       {criterion && <input type="hidden" name="id" value={criterion.id} />}
       <FieldGroup>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState, useTransition } from "react";
+import { useActionState, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { UserMinus, UserPlus } from "lucide-react";
@@ -12,10 +12,11 @@ import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { ConfirmDialog } from "@/components/common/confirm-button";
 import { SubmitButton } from "@/components/common/submit-button";
 import {
+  useActionFeedback,
   useActionToast,
-  useErrorMessage,
   useFieldError,
 } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { userInitials } from "@/components/layout/user-menu";
 import {
   addMemberAction,
@@ -34,17 +35,13 @@ export type MemberRow = {
 function AddMemberForm() {
   const t = useTranslations();
   const fieldError = useFieldError();
-  const errorMessage = useErrorMessage();
-  const formRef = useRef<HTMLFormElement>(null);
+  const { formRef, clearForm } = useKeepFormValues();
   const [state, action] = useActionState(addMemberAction, null);
   const fe = state && !state.ok ? state.fieldErrors : undefined;
-  useEffect(() => {
-    if (!state) return;
-    if (state.ok) {
-      toast.success(t("members.added"));
-      formRef.current?.reset();
-    } else if (!state.fieldErrors) toast.error(errorMessage(state.error));
-  }, [state, t, errorMessage]);
+  useActionFeedback(state, () => {
+    toast.success(t("members.added"));
+    clearForm();
+  });
   const emailError = fieldError(fe, "email");
   return (
     <form ref={formRef} action={action} className="bg-card rounded-xl border p-4">

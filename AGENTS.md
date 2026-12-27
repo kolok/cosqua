@@ -21,7 +21,7 @@ and an AI assistant (multi-provider, configured per organization).
 | i18n      | **next-intl**, no locale prefix in URLs; FR default, EN; cookie `NEXT_LOCALE`                          |
 | AI        | **Vercel AI SDK** (`ai`, `@ai-sdk/*`): Anthropic, OpenAI, Mistral, Google, OpenAI-compatible           |
 | Import    | papaparse (CSV), read-excel-file (XLSX)                                                                |
-| Tests     | Vitest (unit), Playwright (e2e)                                                                        |
+| Tests     | Vitest + Testing Library (unit), Playwright (e2e)                                                      |
 
 ## Commands (`make help` lists everything)
 
@@ -32,6 +32,7 @@ and an AI assistant (multi-provider, configured per organization).
 | Full quality gate          | `make check` (= `pnpm verify`: typecheck + format check + lint + unit tests)      |
 | Auto-fix format + lint     | `make fix`                                                                        |
 | Unit tests                 | `make test` (or `pnpm exec vitest run tests/unit/<file>`)                         |
+| Unit tests + coverage      | `make test-coverage` (= `pnpm test:coverage`, run by CI, 95% thresholds)          |
 | E2E tests                  | `make e2e-install` once, then `make e2e`                                          |
 | New migration              | edit `prisma/schema.prisma`, `make migrate-dev name=<name>`, then `make generate` |
 | Reset db (destructive)     | `make db-reset`                                                                   |

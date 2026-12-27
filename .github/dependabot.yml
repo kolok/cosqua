@@ -46,6 +46,9 @@ updates:
       tests:
         patterns:
           - "vitest"
+          - "@vitest/*"
+          - "@testing-library/*"
+          - "jsdom"
           - "@vitejs/*"
           - "vite-tsconfig-paths"
           - "@playwright/test"

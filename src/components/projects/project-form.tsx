@@ -1,16 +1,16 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { FieldGroup } from "@/components/ui/field";
 import { buttonVariants } from "@/components/ui/button";
 import { FormField } from "@/components/common/form-field";
 import { SubmitButton } from "@/components/common/submit-button";
-import { useErrorMessage, useFieldError } from "@/components/common/use-action-feedback";
+import { useActionFeedback, useFieldError } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { createProjectAction, updateProjectAction } from "@/server/actions/projects";
 
 export function ProjectForm({
@@ -22,15 +22,13 @@ export function ProjectForm({
 }) {
   const t = useTranslations();
   const fieldError = useFieldError();
-  const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(project ? updateProjectAction : createProjectAction, null);
   const fe = state && !state.ok ? state.fieldErrors : undefined;
-  useEffect(() => {
-    if (state && !state.ok && !state.fieldErrors) toast.error(errorMessage(state.error));
-  }, [state, errorMessage]);
+  useActionFeedback(state);
 
   return (
-    <form action={action} className="max-w-2xl">
+    <form ref={formRef} action={action} className="max-w-2xl">
       {project && <input type="hidden" name="id" value={project.id} />}
       <FieldGroup>
         <FormField

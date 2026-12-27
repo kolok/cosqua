@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
+import { useActionState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -10,7 +10,8 @@ import { FieldGroup } from "@/components/ui/field";
 import { buttonVariants } from "@/components/ui/button";
 import { FormField } from "@/components/common/form-field";
 import { SubmitButton } from "@/components/common/submit-button";
-import { useErrorMessage, useFieldError } from "@/components/common/use-action-feedback";
+import { useActionFeedback, useFieldError } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { createLibraryAction, updateLibraryAction } from "@/server/actions/libraries";
 
 export function LibraryForm({
@@ -26,19 +27,16 @@ export function LibraryForm({
 }) {
   const t = useTranslations();
   const fieldError = useFieldError();
-  const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(library ? updateLibraryAction : createLibraryAction, null);
   const fe = state && !state.ok ? state.fieldErrors : undefined;
-  useEffect(() => {
-    if (!state) return;
-    if (state.ok) {
-      toast.success(t("libraries.saved"));
-      onSaved?.();
-    } else if (!state.fieldErrors) toast.error(errorMessage(state.error));
-  }, [state, errorMessage, onSaved, t]);
+  useActionFeedback(state, () => {
+    toast.success(t("libraries.saved"));
+    onSaved?.();
+  });
 
   return (
-    <form action={action} className="max-w-2xl">
+    <form ref={formRef} action={action} className="max-w-2xl">
       <input type="hidden" name="scope" value={scope} />
       {library && <input type="hidden" name="id" value={library.id} />}
       <FieldGroup>

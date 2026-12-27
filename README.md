@@ -62,6 +62,7 @@ Tout est dans [`.env.example`](.env.example) :
 ```bash
 make help          # toutes les commandes
 make check         # typecheck + format + lint + tests unitaires (= pnpm verify)
+make test-coverage # tests unitaires avec couverture (= pnpm test:coverage, exécuté par la CI)
 make fix           # corrige le formatage (prettier) et ce qu'ESLint sait corriger
 make e2e-install   # une fois : navigateur Playwright
 make e2e           # tests end-to-end (serveur de dev sur :3100)

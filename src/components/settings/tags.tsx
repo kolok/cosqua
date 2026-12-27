@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { useActionState, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Check, Pencil, Plus, Tags as TagsIcon, Trash2, X } from "lucide-react";
@@ -16,7 +16,8 @@ import {
 } from "@/components/ui/empty";
 import { ConfirmDialog } from "@/components/common/confirm-button";
 import { SubmitButton } from "@/components/common/submit-button";
-import { useErrorMessage, useFieldError } from "@/components/common/use-action-feedback";
+import { useActionFeedback, useFieldError } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { deleteTagAction, saveTagAction } from "@/server/actions/tags";
 
 export type TagRow = { id: string; name: string; usage: number };
@@ -24,18 +25,14 @@ export type TagRow = { id: string; name: string; usage: number };
 function TagForm({ tag, onDone }: { tag?: TagRow; onDone?: () => void }) {
   const t = useTranslations();
   const fieldError = useFieldError();
-  const errorMessage = useErrorMessage();
-  const formRef = useRef<HTMLFormElement>(null);
+  const { formRef, clearForm } = useKeepFormValues();
   const [state, action] = useActionState(saveTagAction, null);
   const fe = state && !state.ok ? state.fieldErrors : undefined;
-  useEffect(() => {
-    if (!state) return;
-    if (state.ok) {
-      toast.success(t("tags.saved"));
-      formRef.current?.reset();
-      onDone?.();
-    } else if (!state.fieldErrors) toast.error(errorMessage(state.error));
-  }, [state, t, errorMessage, onDone]);
+  useActionFeedback(state, () => {
+    toast.success(t("tags.saved"));
+    clearForm();
+    onDone?.();
+  });
   const error = fieldError(fe, "name") ?? fieldError(fe, "_");
   return (
     <form ref={formRef} action={action} className="flex flex-1 flex-col gap-1">

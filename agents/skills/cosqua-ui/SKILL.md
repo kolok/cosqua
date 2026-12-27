@@ -17,18 +17,20 @@ description: >-
 
 ## Required patterns
 
-| Situation                         | Pattern                                                                    |
-| --------------------------------- | -------------------------------------------------------------------------- |
-| Link styled as a button/menu item | `render={<Link href="…" />}` — **never** `asChild`                         |
-| Trigger that is not a `<button>`  | `nativeButton={false}`                                                     |
-| `DropdownMenuLabel`               | Inside a `DropdownMenuGroup`                                               |
-| Dialog opened from a menu         | Controlled dialog rendered **outside** the menu (`open` / `onOpenChange`)  |
-| Delete / destructive confirmation | `ConfirmDialog` / `ConfirmButton` (`src/components/common/confirm-button`) |
+| Situation                         | Pattern                                                                                         |
+| --------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Link styled as a button/menu item | `render={<Link href="…" />}` — **never** `asChild`                                              |
+| Trigger that is not a `<button>`  | `nativeButton={false}`                                                                          |
+| `DropdownMenuLabel`               | Inside a `DropdownMenuGroup`                                                                    |
+| Dialog opened from a menu         | Controlled dialog rendered **outside** the menu (`open` / `onOpenChange`)                       |
+| Delete / destructive confirmation | `ConfirmDialog` / `ConfirmButton` (`src/components/common/confirm-button`)                      |
+| `<form action={…}>`               | `ref={formRef}` from `useKeepFormValues()`, else React empties the form after a failed action   |
+| Toast / callback on action result | `useActionFeedback(state, onSuccess)`, never a hand-written `useEffect` on `state` (it repeats) |
 
 ## Shared components (`src/components/common/`)
 
 `PageHeader` (title + breadcrumbs + actions) · `FormField` (label + error) · `SubmitButton` (pending state) ·
-`SearchInput` (URL `?q=`) · `Markdown` · `use-action-feedback` (`useActionToast`, `useFieldError`,
+`SearchInput` (URL `?q=`) · `Markdown` · `useKeepFormValues` · `use-action-feedback` (`useActionFeedback`, `useActionToast`, `useFieldError`,
 `useErrorMessage`). Layout: `src/components/layout/` (sidebar, org switcher, user menu, language/theme).
 
 Domain folders: `projects/`, `audit/`, `criteria/`, `libraries/`, `settings/`, `admin/`, `org/`, `auth/`.

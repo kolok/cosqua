@@ -6,7 +6,7 @@ SHELL := /bin/sh
 # Corepack, bundled with Node 22, when pnpm is not installed globally.
 PNPM := $(shell command -v pnpm >/dev/null 2>&1 && echo pnpm || echo corepack pnpm)
 
-.PHONY: help setup env install db-up db-down db-logs db-reset wait-db migrate migrate-dev generate seed dev build start test test-watch e2e e2e-install docker-up docker-down lint lint-fix format format-check fix typecheck verify check clean
+.PHONY: help setup env install db-up db-down db-logs db-reset wait-db migrate migrate-dev generate seed dev build start test test-watch test-coverage e2e e2e-install docker-up docker-down lint lint-fix format format-check fix typecheck verify check clean
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -61,6 +61,9 @@ test: ## Unit tests (Vitest)
 
 test-watch: ## Unit tests in watch mode
 	$(PNPM) test:watch
+
+test-coverage: ## Unit tests with coverage thresholds (what CI runs; report in coverage/)
+	$(PNPM) test:coverage
 
 e2e-install: ## Download the Playwright browser (once)
 	$(PNPM) exec playwright install chromium

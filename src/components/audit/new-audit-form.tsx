@@ -1,14 +1,14 @@
 "use client";
 
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 import { Globe, Library } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { SubmitButton } from "@/components/common/submit-button";
-import { useErrorMessage, useFieldError } from "@/components/common/use-action-feedback";
+import { useActionFeedback, useFieldError } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { cn } from "@/lib/utils";
 import { createAuditAction } from "@/server/actions/audits";
 
@@ -32,16 +32,14 @@ export function NewAuditForm({
 }) {
   const t = useTranslations();
   const fieldError = useFieldError();
-  const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(createAuditAction, null);
   const [selected, setSelected] = useState<string>("");
   const fe = state && !state.ok ? state.fieldErrors : undefined;
-  useEffect(() => {
-    if (state && !state.ok && !state.fieldErrors) toast.error(errorMessage(state.error));
-  }, [state, errorMessage]);
+  useActionFeedback(state);
 
   return (
-    <form action={action} className="space-y-6">
+    <form ref={formRef} action={action} className="space-y-6">
       <input type="hidden" name="projectId" value={projectId} />
       <fieldset>
         <legend className="mb-3 text-sm font-medium">{t("audits.chooseLibrary")}</legend>

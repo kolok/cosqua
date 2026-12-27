@@ -31,7 +31,8 @@ jobs:
       - run: make format-check
       - run: make lint
       - run: make typecheck
-      - run: make test
+      - name: Unit tests (with coverage thresholds)
+        run: make test-coverage
       - run: pnpm audit --audit-level high
 
   e2e:

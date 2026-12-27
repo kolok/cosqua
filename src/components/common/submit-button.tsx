@@ -7,12 +7,13 @@ import { Spinner } from "@/components/ui/spinner";
 export function SubmitButton({
   children,
   pending: forcedPending,
+  disabled,
   ...props
 }: React.ComponentProps<typeof Button> & { pending?: boolean }) {
   const { pending } = useFormStatus();
   const busy = forcedPending ?? pending;
   return (
-    <Button type="submit" disabled={busy || props.disabled} {...props}>
+    <Button type="submit" {...props} disabled={busy || disabled}>
       {busy && <Spinner />}
       {children}
     </Button>

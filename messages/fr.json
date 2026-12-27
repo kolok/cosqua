@@ -16,6 +16,8 @@
     "not_found": "Élément introuvable.",
     "conflict": "Cet élément existe déjà.",
     "invalid_credentials": "Email ou mot de passe incorrect.",
+    "account_not_linked": "Un compte existe déjà avec cet email : connectez-vous avec votre méthode habituelle.",
+    "oauth_error": "La connexion avec GitHub a échoué. Réessayez.",
     "email_taken": "Un compte existe déjà avec cet email.",
     "invalid_token": "Ce lien est invalide ou a expiré.",
     "already_member": "Cette personne est déjà membre.",

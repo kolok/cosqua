@@ -16,6 +16,8 @@
     "not_found": "Item not found.",
     "conflict": "This item already exists.",
     "invalid_credentials": "Incorrect email or password.",
+    "account_not_linked": "An account already exists with this email: sign in with your usual method.",
+    "oauth_error": "Signing in with GitHub failed. Try again.",
     "email_taken": "An account already exists with this email.",
     "invalid_token": "This link is invalid or has expired.",
     "already_member": "This person is already a member.",

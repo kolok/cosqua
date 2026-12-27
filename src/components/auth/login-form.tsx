@@ -8,6 +8,7 @@ import { FieldGroup } from "@/components/ui/field";
 import { FormField } from "@/components/common/form-field";
 import { SubmitButton } from "@/components/common/submit-button";
 import { useErrorMessage } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { loginAction } from "@/server/actions/auth";
 
 export function LoginForm({
@@ -19,11 +20,12 @@ export function LoginForm({
 }) {
   const t = useTranslations("auth");
   const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(loginAction, null);
   const error = state && !state.ok ? state.error : initialError;
 
   return (
-    <form action={action}>
+    <form ref={formRef} action={action}>
       <input type="hidden" name="callbackUrl" value={callbackUrl ?? "/dashboard"} />
       <FieldGroup>
         {error && (

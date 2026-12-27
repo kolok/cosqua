@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useEffect, useState, useTransition } from "react";
+import { useActionState, useState, useTransition } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { Bot, MoreHorizontal, Pencil, Plug, Plus, Star, Trash2 } from "lucide-react";
@@ -41,10 +41,12 @@ import { FormField } from "@/components/common/form-field";
 import { SubmitButton } from "@/components/common/submit-button";
 import { ConfirmDialog } from "@/components/common/confirm-button";
 import {
+  useActionFeedback,
   useActionToast,
   useErrorMessage,
   useFieldError,
 } from "@/components/common/use-action-feedback";
+import { useKeepFormValues } from "@/components/common/use-keep-form-values";
 import { PROVIDER_TYPES, SUGGESTED_MODELS, providerRequirements } from "@/lib/ai/registry";
 import type { AIProviderDTO } from "@/lib/ai/providers";
 import type { AIProviderType } from "@/generated/prisma/enums";
@@ -58,7 +60,7 @@ import {
 function ProviderForm({ provider, onDone }: { provider?: AIProviderDTO; onDone: () => void }) {
   const t = useTranslations();
   const fieldError = useFieldError();
-  const errorMessage = useErrorMessage();
+  const { formRef } = useKeepFormValues();
   const [state, action] = useActionState(saveAIProviderAction, null);
   const [type, setType] = useState<AIProviderType>(provider?.type ?? "ANTHROPIC");
   const [defaultModel, setDefaultModel] = useState(
@@ -69,13 +71,10 @@ function ProviderForm({ provider, onDone }: { provider?: AIProviderDTO; onDone: 
   const fe = state && !state.ok ? state.fieldErrors : undefined;
   const req = providerRequirements(type);
 
-  useEffect(() => {
-    if (!state) return;
-    if (state.ok) {
-      toast.success(t("aiProviders.saved"));
-      onDone();
-    } else if (!state.fieldErrors) toast.error(errorMessage(state.error));
-  }, [state, onDone, t, errorMessage]);
+  useActionFeedback(state, () => {
+    toast.success(t("aiProviders.saved"));
+    onDone();
+  });
 
   const changeType = (next: AIProviderType) => {
     setType(next);
@@ -86,7 +85,7 @@ function ProviderForm({ provider, onDone }: { provider?: AIProviderDTO; onDone: 
   };
 
   return (
-    <form action={action}>
+    <form ref={formRef} action={action}>
       {provider && <input type="hidden" name="id" value={provider.id} />}
       <input type="hidden" name="enabled" value={enabled ? "on" : ""} />
       <FieldGroup>
