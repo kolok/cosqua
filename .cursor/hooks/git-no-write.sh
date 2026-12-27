@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Refuse les commandes git (et gh) qui modifient l'historique ou le dépôt distant.
+# Refuses git (and gh) commands that modify the history or the remote repository.
 set -euo pipefail
 
 input=$(cat)
 command=$(printf '%s' "$input" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('command') or '')" 2>/dev/null || true)
 
-# Lecture seule : toujours autoriser.
+# No command to inspect: always allow.
 if [[ -z "$command" ]]; then
   echo '{ "permission": "allow" }'
   exit 0

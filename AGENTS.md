@@ -94,7 +94,7 @@ tests/unit, tests/e2e
   with the `partialIndexes` preview feature.
 - **pnpm only** (no npm/yarn, no `package-lock.json`). Dependencies allowed to run install scripts and
   overrides live in `pnpm-workspace.yaml`.
-- Code, comments and commit messages in **English**. Never commit `.env`, `src/generated/`, `.next/`.
+- Code, comments, commit messages and all agent harness files (see `HARNESS.md`) in **English**. Never commit `.env`, `src/generated/`, `.next/`.
 
 ## Troubleshooting
 

@@ -48,5 +48,5 @@ membership per user, one default AI provider per org, global tag/library slugs a
 
 ## Seed
 
-`make seed`: super-admin (`SEED_ADMIN_*`), global « Référentiel d'exemple » from
-`public/samples/referentiel-exemple.csv`, « Organisation de démo » with a project and an audit.
+`make seed`: super-admin (`SEED_ADMIN_*`), global "Référentiel d'exemple" from
+`public/samples/referentiel-exemple.csv`, "Organisation de démo" with a project and an audit.

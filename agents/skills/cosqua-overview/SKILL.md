@@ -34,7 +34,7 @@ make dev     # http://localhost:3000 — admin@cosqua.local / admin1234 (SEED_AD
 | `cosqua-nextjs`           | App Router, Server Actions, route handlers, org-scoped data access   |
 | `cosqua-auth-permissions` | Auth.js (password + GitHub), current organization, role matrix       |
 | `cosqua-data`             | Prisma 7 schema, migrations, partial indexes, seed, KPIs             |
-| `cosqua-ui`               | shadcn « base-nova » (Base UI), shared components, responsive        |
+| `cosqua-ui`               | shadcn "base-nova" (Base UI), shared components, responsive          |
 | `cosqua-i18n`             | next-intl, `messages/fr.json` + `en.json`, typed keys, error codes   |
 | `cosqua-ai`               | AI providers per organization, AI SDK registry, encrypted keys, chat |
 | `cosqua-import`           | Library import CSV/XLSX: parse → validate → plan → apply, CSV export |

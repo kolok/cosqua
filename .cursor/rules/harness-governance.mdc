@@ -3,20 +3,21 @@ description: COSQUA agent harness — delegation, skills, git policy, harness ma
 alwaysApply: true
 ---
 
-# Harnais agent COSQUA
+# COSQUA agent harness
 
-Lire [HARNESS.md](../../HARNESS.md) (harnais) et [AGENTS.md](../../AGENTS.md) (stack, commandes, conventions).
+Read [HARNESS.md](../../HARNESS.md) (harness) and [AGENTS.md](../../AGENTS.md) (stack, commands, conventions).
+Harness files are written in **English**.
 
-## Délégation
+## Delegation
 
-Les **tâches simples** (recherche de fichiers, lint, format, tests ciblés, traductions) vont à des **modèles plus légers mais suffisants** ou au sous-agent `explore`. Le modèle principal reste pour l'architecture, la sécurité (auth, permissions), le schéma Prisma et les changements transverses.
+**Simple tasks** (file search, lint, format, targeted tests, translations) go to **lighter but sufficient models** or to the `explore` subagent. The main model is kept for architecture, security (auth, permissions), the Prisma schema and cross-cutting changes.
 
-Skills : `agents/skills/` (aussi chargés via `.cursor/skills` et `.claude/skills`). Commencer par `cosqua-overview`, qui indexe les skills par domaine (`cosqua-nextjs`, `cosqua-auth-permissions`, `cosqua-data`, `cosqua-ui`, `cosqua-i18n`, `cosqua-ai`, `cosqua-import`, `cosqua-testing`) ; transverses : `delegate-tasks`, `harness-sync`, `no-git-writes`.
+Skills: `agents/skills/` (also loaded through `.cursor/skills` and `.claude/skills`). Start with `cosqua-overview`, which indexes the skills by area (`cosqua-nextjs`, `cosqua-auth-permissions`, `cosqua-data`, `cosqua-ui`, `cosqua-i18n`, `cosqua-ai`, `cosqua-import`, `cosqua-testing`); cross-cutting: `delegate-tasks`, `harness-sync`, `no-git-writes`.
 
-## Git (interdit)
+## Git (forbidden)
 
-**Aucune commande git/gh en écriture** : pas de `commit`, `push`, `add`, rebase, merge… Lecture seule (`status`, `diff`, `log`). L'agent peut proposer un message et des commandes sans les exécuter. Skill `no-git-writes`, hook `git-no-write.sh`.
+**No git/gh write command**: no `commit`, `push`, `add`, rebase, merge… Read-only (`status`, `diff`, `log`). The agent may suggest a message and commands without running them. Skill `no-git-writes`, hook `git-no-write.sh`.
 
-## Après modification de code
+## After a code change
 
-Si un fichier structurant change (`package.json`, Makefile, docker, `.env.example`, schéma Prisma, auth, permissions), appliquer le skill **harness-sync** avec [agents/harness-manifest.json](../../agents/harness-manifest.json). Ne pas ignorer les rappels du hook `harness-sync-check`.
+If a structural file changes (`package.json`, Makefile, docker, `.env.example`, Prisma schema, auth, permissions), apply the **harness-sync** skill with [agents/harness-manifest.json](../../agents/harness-manifest.json). Do not ignore reminders from the `harness-sync-check` hook.

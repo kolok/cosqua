@@ -3,28 +3,29 @@ name: harness-sync
 description: Determines whether COSQUA agent harness files must be updated after code changes. Use when editing package.json, Makefile, docker files, the Prisma schema, auth/permissions, or when the harness-sync hook fires.
 ---
 
-# Synchronisation du harnais
+# Harness synchronization
 
-## Quand appliquer ce skill
+## When to apply this skill
 
-- Le hook `harness-sync-check` (Cursor) ou `post-edit.mjs` (Claude Code) a ajouté un rappel au contexte.
-- Vous venez de modifier un fichier qui correspond à un `pattern` de [agents/harness-manifest.json](../../harness-manifest.json).
-- Vous ajoutez une commande Make, une variable d'environnement, une dépendance majeure ou un workflow CI.
+- The `harness-sync-check` hook (Cursor) or `post-edit.mjs` (Claude Code) added a reminder to the context.
+- You just edited a file that matches a `pattern` in [agents/harness-manifest.json](../../harness-manifest.json).
+- You are adding a Make command, an environment variable, a major dependency or a CI workflow.
 
-## Procédure
+## Procedure
 
-1. Lire `agents/harness-manifest.json` et trouver le(s) `trigger` dont le `pattern` correspond au fichier (chemin relatif à la racine du projet).
-2. Pour chaque entrée de `suggest_updates` : ouvrir le fichier, vérifier commandes, chemins, conventions ; corriger ce qui est obsolète.
-3. Nouveau type de fichier structurant : ajouter un `trigger` au manifeste.
-4. Nouveau workflow agent récurrent : envisager un skill `agents/skills/<nom>/`.
-5. Ne pas recopier `AGENTS.md` dans `HARNESS.md` : y renvoyer.
+1. Read `agents/harness-manifest.json` and find the `trigger`(s) whose `pattern` matches the file (path relative to the project root).
+2. For each `suggest_updates` entry: open the file, check commands, paths and conventions; fix what is outdated.
+3. New kind of structural file: add a `trigger` to the manifest.
+4. New recurring agent workflow: consider a skill in `agents/skills/<name>/`.
+5. Do not copy `AGENTS.md` into `HARNESS.md`: link to it.
+6. Write every harness file in **English** (French only when quoting application content).
 
-## Fichiers du harnais
+## Harness files
 
-`HARNESS.md`, `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/*.mjs`, `agents/harness-manifest.json`, `agents/skills/**/SKILL.md` (dont les skills par domaine `cosqua-*`), `.cursor/hooks.json`, `.cursor/hooks/*`, `.cursor/rules/*.mdc`, `.husky/pre-commit`.
+`HARNESS.md`, `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `.claude/settings.json`, `.claude/hooks/*.mjs`, `agents/harness-manifest.json`, `agents/skills/**/SKILL.md` (including the per-area `cosqua-*` skills), `.cursor/hooks.json`, `.cursor/hooks/*`, `.cursor/rules/*.mdc`, `.husky/pre-commit`.
 
-Un skill de domaine qui cite un chemin, une fonction ou une commande disparue est un bug : le corriger dans la même session.
+An area skill that mentions a path, function or command that no longer exists is a bug: fix it in the same session.
 
-## Sortie attendue
+## Expected output
 
-Mise à jour nécessaire : faire les edits dans la même session que le changement de code, ou signaler clairement ce qui reste à faire. Sinon : une phrase de justification (ex. « renommage interne, aucune commande modifiée »).
+Update needed: make the edits in the same session as the code change, or clearly report what remains to be done. Otherwise: one sentence of justification (e.g. "internal rename, no command changed").

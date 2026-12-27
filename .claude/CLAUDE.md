@@ -1,18 +1,20 @@
 # Claude Code — COSQUA
 
-Ce dépôt utilise le même harnais agent que Cursor.
+This repository uses the same agent harness as Cursor.
 
-**Lire en priorité** : [../HARNESS.md](../HARNESS.md) puis [../AGENTS.md](../AGENTS.md).
+**Read first**: [../HARNESS.md](../HARNESS.md), then [../AGENTS.md](../AGENTS.md).
 
-- **Skills projet** : `.claude/skills` → `agents/skills/` (source unique, partagée avec Cursor). Commencer par
-  `cosqua-overview`, puis charger le skill du domaine touché (`cosqua-nextjs`, `cosqua-auth-permissions`,
+- **Project skills**: `.claude/skills` → `agents/skills/` (single source, shared with Cursor). Start with
+  `cosqua-overview`, then load the skill of the area you touch (`cosqua-nextjs`, `cosqua-auth-permissions`,
   `cosqua-data`, `cosqua-ui`, `cosqua-i18n`, `cosqua-ai`, `cosqua-import`, `cosqua-testing`).
-- **Hooks** (`settings.json`, scripts dans `hooks/`) :
-  - `PreToolUse` Bash → `git-guard.mjs` refuse toute écriture git/gh, même dans une commande composée ;
-  - `PostToolUse` Edit/Write → `post-edit.mjs` : prettier + eslint --fix sur le fichier (les erreurs ESLint
-    restantes reviennent à l'agent) et rappel `harness-sync` si le fichier est structurant ;
-  - `Stop` → `verify.mjs` : `pnpm verify` doit passer avant de rendre la main (sauté si rien n'a changé
-    depuis le dernier passage vert).
-- **Délégation** : tâches simples → modèle rapide / exploration ciblée ; architecture → modèle principal
-  (skill `delegate-tasks`).
-- **Git** : **jamais** de `commit`, `push`, `add` ni autre écriture git/gh — skill `no-git-writes`.
+- **Hooks** (`settings.json`, scripts in `hooks/`):
+  - `PreToolUse` Bash → `git-guard.mjs` refuses any git/gh write, even inside a compound command;
+  - `PostToolUse` Edit/Write → `post-edit.mjs`: prettier + eslint --fix on the file (remaining ESLint errors
+    come back to the agent) and a `harness-sync` reminder if the file is structural;
+  - `Stop` → `verify.mjs`: `pnpm verify` must pass before handing back (skipped if nothing changed since the
+    last green run).
+- **Delegation** (`Agent` tool, `model` always explicit, without waiting to be asked): mechanical → `haiku`;
+  bounded with some judgment → `sonnet`; architecture, security, data, ambiguity → main model; one or two
+  steps → directly. Matching by kind of task: skill `delegate-tasks`.
+- **Git**: **never** `commit`, `push`, `add` or any other git/gh write — skill `no-git-writes`.
+- **Language**: harness files are written in English.
