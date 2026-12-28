@@ -3,10 +3,11 @@ import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import messages from "../../../messages/fr.json";
+import { NOW } from "./fixtures";
 
 function Wrapper({ children }: { children: React.ReactNode }) {
   return (
-    <NextIntlClientProvider locale="fr" messages={messages} timeZone="UTC">
+    <NextIntlClientProvider locale="fr" messages={messages} timeZone="UTC" now={NOW}>
       <TooltipProvider>{children}</TooltipProvider>
     </NextIntlClientProvider>
   );

@@ -41,7 +41,8 @@ async function preview(result: ImportPlan) {
   const view = setup();
   await view.user.upload(screen.getByLabelText(t.dropzone, { selector: "input" }), file);
   await view.user.click(analyse());
-  await screen.findByRole("table");
+  // Not the table: it appears while the button still holds its spinner ("Loading Importer").
+  await screen.findByRole("button", { name: t.confirm });
   return view;
 }
 

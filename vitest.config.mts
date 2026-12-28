@@ -16,6 +16,8 @@ export default defineConfig({
   test: {
     // Reset calls and implementations between tests (vi.fn(impl) goes back to impl).
     mockReset: true,
+    // Above asyncUtilTimeout (setup-dom.ts), so that a failed wait reports what is missing.
+    testTimeout: 20_000,
     unstubEnvs: true,
     unstubGlobals: true,
     server: {

@@ -1,6 +1,9 @@
 import type { OrgContext } from "@/lib/session";
 import type { Role } from "@/generated/prisma/enums";
 
+/** The current time for next-intl, so that relative dates never depend on the clock. */
+export const NOW = new Date("2026-03-01T00:00:00Z");
+
 /** Session context of a member of organization "org1", as returned by requirePermission(). */
 export function orgContext(role: Role = "ADMIN", user: Partial<OrgContext["user"]> = {}) {
   return {

@@ -1,7 +1,10 @@
 /** Extra setup for component tests (*.test.tsx, jsdom). */
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
+
+// CI runners are slow: wait longer than the default second for findBy* and waitFor.
+configure({ asyncUtilTimeout: 5_000 });
 
 vi.mock("next/navigation", async (importActual) => {
   const { router, navigation } = await import("./helpers/navigation");
@@ -17,13 +20,14 @@ vi.mock("next/navigation", async (importActual) => {
 
 vi.mock("next-intl/server", async () => {
   const { createFormatter, createTranslator } = await import("next-intl");
+  const { NOW } = await import("./helpers/fixtures");
   const { default: messages } = await import("../../messages/fr.json");
   return {
     getLocale: async () => "fr",
     getMessages: async () => messages,
     getTranslations: async (namespace?: string) =>
       createTranslator({ locale: "fr", messages, namespace: namespace as never }),
-    getFormatter: async () => createFormatter({ locale: "fr", timeZone: "UTC" }),
+    getFormatter: async () => createFormatter({ locale: "fr", timeZone: "UTC", now: NOW }),
   };
 });
 
