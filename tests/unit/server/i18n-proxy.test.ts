@@ -61,7 +61,7 @@ describe("proxy", () => {
       expect(response.status).toBe(307);
       const url = new URL(response.headers.get("location")!);
       expect(url.pathname).toBe("/login");
-      expect(url.searchParams.get("callbackUrl")).toBe(path.replace(" ", "%20"));
+      expect(url.searchParams.get("callbackUrl")).toBe(path.replaceAll(" ", "%20"));
     }
   });
 
